@@ -14,7 +14,7 @@ import { useExamDetailsQuery, useSubmitExamMutation } from "@/lib/api/hooks";
 import { secondsToClock, toDisplayNameFromEmail } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
 import { ExamAnswerValue } from "@/types/exam";
-import { LogOut, Maximize2, Minimize2, TriangleAlert } from "lucide-react";
+import { Maximize2, Minimize2, TriangleAlert } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -263,7 +263,6 @@ export default function CandidateExamPage() {
                       className="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#BFCBDC] bg-white px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#4A5E74]"
                       style={{ fontFamily: "var(--font-inter)" }}
                     >
-                    
                       Quit Exam
                     </button>
 

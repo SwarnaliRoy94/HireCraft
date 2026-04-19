@@ -369,6 +369,13 @@ export function ManageOnlineTestFlow() {
     () => durationInMinutes(form.startTime, form.endTime),
     [form.startTime, form.endTime],
   );
+  const questionBuilderTypes = useMemo<Array<{ label: string; value: QuestionType }>>(() => {
+    if (!form.questionType || form.questionType === "mixed") {
+      return QUESTION_BUILDER_TYPES;
+    }
+
+    return QUESTION_BUILDER_TYPES.filter((option) => option.value === form.questionType);
+  }, [form.questionType]);
 
   const currentQuestionOrder = useMemo(() => {
     if (!editingQuestionId) return questions.length + 1;
@@ -432,7 +439,7 @@ export function ManageOnlineTestFlow() {
   };
 
   const openAddQuestionModal = () => {
-    const defaultType = QUESTION_BUILDER_TYPES[0]?.value ?? "radio";
+    const defaultType = questionBuilderTypes[0]?.value ?? "radio";
     setEditingQuestionId(null);
     setQuestionDraft(createEmptyQuestionDraft(defaultType));
     setQuestionError("");
@@ -476,6 +483,10 @@ export function ManageOnlineTestFlow() {
   };
 
   const updateQuestionType = (type: QuestionType) => {
+    if (!questionBuilderTypes.some((option) => option.value === type)) {
+      return;
+    }
+
     setQuestionDraft((prev) => ({
       ...prev,
       type,
@@ -1111,7 +1122,7 @@ export function ManageOnlineTestFlow() {
                     className="h-8 min-w-[120px] appearance-none rounded-lg border border-[#D5E1EE] px-3 pr-8 text-[14px] text-[#2D445B] outline-none"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
-                    {QUESTION_BUILDER_TYPES.map((option) => (
+                    {questionBuilderTypes.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
                       </option>

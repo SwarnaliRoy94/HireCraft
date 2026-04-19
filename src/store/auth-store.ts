@@ -22,7 +22,7 @@ export const useAuthStore = create<AuthState>()(
       setHydrated: (hydrated) => set({ hydrated }),
     }),
     {
-      name: "ibos-auth-session",
+      name: "hire-craft-auth-session",
       onRehydrateStorage: () => (state) => {
         state?.setHydrated(true);
       },

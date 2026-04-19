@@ -52,45 +52,45 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   if (shouldHideLoginForm) return null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f2f3f6]">
+    <div className="flex min-h-screen flex-col bg-[#f6faff]">
       <CandidateTopbar
-        title="Akij Resource"
+        title="Hire Craft"
         titleClassName="text-[24px] font-semibold leading-[130%] tracking-[0]"
       />
 
       <main className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-[571px]">
-          <h2 className="mb-8 text-center text-[24px] font-semibold leading-[130%] tracking-[0] text-[#334155]">
+          <h2 className="mb-8 text-center text-[24px] font-semibold leading-[130%] tracking-[0] text-[#2D445B]">
             Sign In
           </h2>
 
-          <div className="w-full rounded-[16px] border border-[#E5E7EB] bg-white px-8 pt-8 pb-10 shadow-sm md:h-[373px]">
+          <div className="w-full rounded-[16px] border border-[#D5E1EE] bg-white px-8 pt-8 pb-10 shadow-sm md:h-[373px]">
             <form className="flex flex-col gap-[10px]" onSubmit={onSubmit}>
             <Input
               label="Email"
               wrapperClassName="space-y-0"
-              labelClassName="mb-[10px] block text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]"
+              labelClassName="mb-[10px] block text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]"
               type="email"
               placeholder="Your primary email address"
               error={errors.email?.message}
-              className="h-12 rounded-xl border-[#d8dee6] bg-[#fbfbfc] text-[#334155] placeholder:text-[14px] placeholder:font-normal placeholder:leading-[150%] placeholder:tracking-[0px] placeholder:text-[#94A3B8]"
+              className="h-12 rounded-xl border-[#CFDCEB] bg-[#f7faff] text-[#2D445B] placeholder:text-[14px] placeholder:font-normal placeholder:leading-[150%] placeholder:tracking-[0px] placeholder:text-[#8A9DB2]"
               {...register("email")}
             />
             <Input
               label="Password"
               wrapperClassName="space-y-0"
-              labelClassName="mb-[10px] block text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]"
+              labelClassName="mb-[10px] block text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]"
               type="password"
               placeholder="Enter your password"
               error={errors.password?.message}
-              className="h-12 rounded-xl border-[#d8dee6] bg-[#fbfbfc] text-[#334155] placeholder:text-[14px] placeholder:font-normal placeholder:leading-[150%] placeholder:tracking-[0px] placeholder:text-[#94A3B8]"
+              className="h-12 rounded-xl border-[#CFDCEB] bg-[#f7faff] text-[#2D445B] placeholder:text-[14px] placeholder:font-normal placeholder:leading-[150%] placeholder:tracking-[0px] placeholder:text-[#8A9DB2]"
               {...register("password")}
             />
 
               <div className="text-right">
                 <button
                   type="button"
-                  className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]"
+                  className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]"
                 >
                   Forget Password?
                 </button>
@@ -103,7 +103,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
               <button
                 type="submit"
                 disabled={loginMutation.isPending}
-                className="mt-7 h-12 w-full rounded-xl bg-[#6633FF] text-base font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-7 h-12 w-full rounded-xl bg-[#4F637C] text-base font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loginMutation.isPending ? "Submitting..." : "Submit"}
               </button>

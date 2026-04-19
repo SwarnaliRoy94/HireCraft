@@ -26,13 +26,13 @@ export function ExamStatusCard({
       <div className={cn("mx-auto flex flex-col items-center text-center", contentClassName)}>
         <Image src={iconSrc} alt={iconAlt} width={64} height={64} className="h-16 w-16" />
         <h2
-          className="mt-4 text-center text-[20px] font-semibold leading-[100%] tracking-[0px] text-[#334155]"
+          className="mt-4 text-center text-[20px] font-semibold leading-[100%] tracking-[0px] text-[#2D445B]"
           style={{ fontFamily: "var(--font-inter)" }}
         >
           {title}
         </h2>
         <p
-          className="mt-3 text-center text-[16px] font-normal leading-[100%] tracking-[0px] text-[#64748B]"
+          className="mt-3 text-center text-[16px] font-normal leading-[100%] tracking-[0px] text-[#72879D]"
           style={{ fontFamily: "var(--font-inter)" }}
         >
           {message}

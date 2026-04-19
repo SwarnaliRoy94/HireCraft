@@ -41,7 +41,7 @@ export default function CandidateDashboardPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F4F6]">
+    <div className="flex min-h-screen flex-col bg-[#F6FAFF]">
       <CandidateTopbar
         title="Dashboard"
         titleClassName="text-[16px] font-normal leading-[140%] tracking-[0px]"
@@ -58,13 +58,13 @@ export default function CandidateDashboardPage() {
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-10 md:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2
-            className="text-[24px] font-semibold leading-[130%] tracking-[0px] text-[#334155]"
+            className="text-[24px] font-semibold leading-[130%] tracking-[0px] text-[#2D445B]"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             Online Tests
           </h2>
 
-          <div className="w-full max-w-[640px] rounded-xl bg-[linear-gradient(90deg,#A086F7_0%,#ECDBFF_33%,#BAA9F2_66%,#B199FF_100%)] p-[1px] shadow-[2px_2px_6px_rgba(73,123,241,0.24)]">
+          <div className="w-full max-w-[640px] rounded-xl bg-[linear-gradient(90deg,#9BB2CB_0%,#EEF5FD_33%,#D4E2F2_66%,#C1D4E8_100%)] p-[1px] shadow-[2px_2px_6px_rgba(73,123,241,0.24)]">
             <div className="flex h-12 items-center rounded-[11px] bg-white px-4">
               <input
                 type="text"
@@ -74,10 +74,10 @@ export default function CandidateDashboardPage() {
                   setSearchTerm(event.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full bg-transparent text-[12px] font-normal leading-[100%] tracking-[0px] text-[#334155] placeholder:text-[#7C8493] outline-none"
+                className="w-full bg-transparent text-[12px] font-normal leading-[100%] tracking-[0px] text-[#2D445B] placeholder:text-[#90A2B6] outline-none"
                 style={{ fontFamily: "var(--font-inter)" }}
               />
-              <button type="button" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#EDE9FE]">
+              <button type="button" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E9EFF7]">
                 <Image
                   src="/images/elements/ai-search-02.png"
                   alt="Search"
@@ -94,33 +94,33 @@ export default function CandidateDashboardPage() {
           {paginatedExams.map((exam) => (
             <div
               key={exam.id}
-              className="rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4"
+              className="rounded-2xl border border-[#D5E1EE] bg-white px-5 py-4"
             >
               <h3
-                className="mb-3 text-[20px] font-semibold leading-[140%] tracking-[0px] text-[#334155]"
+                className="mb-3 text-[20px] font-semibold leading-[140%] tracking-[0px] text-[#2D445B]"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 {exam.title}
               </h3>
 
               <div
-                className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-normal leading-[150%] tracking-[0px] text-[#334155]"
+                className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-normal leading-[150%] tracking-[0px] text-[#2D445B]"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 <span className="inline-flex items-center gap-2">
-                  <Clock3 className="h-4 w-4" /> Duration: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]">{exam.duration} min</strong>
+                  <Clock3 className="h-4 w-4" /> Duration: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]">{exam.duration} min</strong>
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <FileText className="h-4 w-4" /> Question: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]">{exam.questions}</strong>
+                  <FileText className="h-4 w-4" /> Question: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]">{exam.questions}</strong>
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <CircleX className="h-4 w-4" /> Negative Marking: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]">{exam.negativeMarking ? "-0.25/wrong" : "None"}</strong>
+                  <CircleX className="h-4 w-4" /> Negative Marking: <strong className="text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]">{exam.negativeMarking ? "-0.25/wrong" : "None"}</strong>
                 </span>
               </div>
 
               <Link
                 href={"/candidate/exam/" + exam.id}
-                className="inline-flex h-[40px] w-[140px] items-center justify-center gap-[6px] rounded-xl border border-[#6633FF] px-6 py-[10px] text-[14px] font-semibold leading-[140%] tracking-[0px] align-middle text-[#6633FF]"
+                className="inline-flex h-[40px] w-[140px] items-center justify-center gap-[6px] rounded-xl border border-[#4F637C] px-6 py-[10px] text-[14px] font-semibold leading-[140%] tracking-[0px] align-middle text-[#4F637C]"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 Start
@@ -136,39 +136,39 @@ export default function CandidateDashboardPage() {
                 type="button"
                 onClick={() => setCurrentPage((prev) => Math.max(1, Math.min(prev, totalPages) - 1))}
                 disabled={safeCurrentPage === 1}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#94A3B8] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#D5E1EE] bg-white text-[#8A9DB2] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="inline-flex h-8 min-w-8 items-center justify-center text-[14px] font-medium text-[#334155]">
+              <span className="inline-flex h-8 min-w-8 items-center justify-center text-[14px] font-medium text-[#2D445B]">
                 {safeCurrentPage}
               </span>
-              <span className="text-[13px] text-[#64748B]">/ {totalPages}</span>
+              <span className="text-[13px] text-[#72879D]">/ {totalPages}</span>
               <button
                 type="button"
                 onClick={() => setCurrentPage((prev) => Math.min(totalPages, Math.min(prev, totalPages) + 1))}
                 disabled={safeCurrentPage === totalPages}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#64748B] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#D5E1EE] bg-white text-[#72879D] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-[14px] text-[#64748B]">
+            <div className="flex items-center gap-3 text-[14px] text-[#72879D]">
               <span
-                className="text-[16px] font-medium leading-[160%] tracking-[0px] text-[#666666]"
+                className="text-[16px] font-medium leading-[160%] tracking-[0px] text-[#5B6F88]"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 Online Test Per Page
               </span>
-              <label className="relative inline-flex h-8 min-w-[56px] items-center rounded-md border border-[#E5E7EB] bg-white px-2 text-[#334155]">
+              <label className="relative inline-flex h-8 min-w-[56px] items-center rounded-md border border-[#D5E1EE] bg-white px-2 text-[#2D445B]">
                 <select
                   value={testsPerPage}
                   onChange={(event) => {
                     setTestsPerPage(Number(event.target.value));
                     setCurrentPage(1);
                   }}
-                  className="h-full w-full appearance-none bg-transparent pr-4 text-[14px] text-[#334155] outline-none"
+                  className="h-full w-full appearance-none bg-transparent pr-4 text-[14px] text-[#2D445B] outline-none"
                 >
                   {pageSizeOptions.map((size) => (
                     <option key={size} value={size}>
@@ -176,7 +176,7 @@ export default function CandidateDashboardPage() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-[#64748B]" />
+                <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-[#72879D]" />
               </label>
             </div>
           </div>

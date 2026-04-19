@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "iBOS Online Assessment Platform",
+  title: "Hire Craft",
   description: "Employer and Candidate panels for online assessment workflows",
 };
 

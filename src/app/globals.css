@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f6faff;
+  --foreground: #2d445b;
+  --surface: #ffffff;
+  --border: #d7e2ee;
+  --muted: #75879b;
+  --primary: #4f637c;
+  --primary-strong: #3f526a;
+  --primary-soft: #e8eef5;
+  --footer: #5d7692;
 }
 
 @theme inline {
@@ -23,7 +30,10 @@ body {
 
 body {
   margin: 0;
-  background: var(--background);
+  background:
+    radial-gradient(1200px 620px at 8% -10%, #ecf4ff 0%, rgba(236, 244, 255, 0) 58%),
+    radial-gradient(1000px 560px at 92% -18%, #e6effa 0%, rgba(230, 239, 250, 0) 54%),
+    linear-gradient(180deg, #fcfeff 0%, #f2f8ff 100%);
   color: var(--foreground);
   font-family: var(--font-inter), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
@@ -31,7 +41,7 @@ body {
 .visible-scrollbar {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #94a3b8 #e2e8f0;
+  scrollbar-color: #95a7bb #e3ecf6;
 }
 
 .visible-scrollbar::-webkit-scrollbar {
@@ -40,16 +50,16 @@ body {
 }
 
 .visible-scrollbar::-webkit-scrollbar-track {
-  background: #e2e8f0;
+  background: #e3ecf6;
   border-radius: 999px;
 }
 
 .visible-scrollbar::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border: 2px solid #e2e8f0;
+  background: #95a7bb;
+  border: 2px solid #e3ecf6;
   border-radius: 999px;
 }
 
 .visible-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #75879b;
 }

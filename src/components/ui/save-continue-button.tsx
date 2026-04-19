@@ -19,7 +19,7 @@ export function SaveContinueButton({
       onClick={onClick}
       disabled={disabled}
       className={
-        "inline-flex items-center justify-center rounded-xl bg-[#6633FF] text-[16px] font-semibold leading-[150%] tracking-[0px] text-white disabled:cursor-not-allowed disabled:opacity-60 " +
+        "inline-flex items-center justify-center rounded-xl bg-[#4F637C] text-[16px] font-semibold leading-[150%] tracking-[0px] text-white disabled:cursor-not-allowed disabled:opacity-60 " +
         className
       }
       style={{ fontFamily: "var(--font-inter)" }}

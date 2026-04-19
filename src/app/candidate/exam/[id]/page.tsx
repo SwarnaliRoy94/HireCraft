@@ -14,7 +14,7 @@ import { useExamDetailsQuery, useSubmitExamMutation } from "@/lib/api/hooks";
 import { secondsToClock, toDisplayNameFromEmail } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
 import { ExamAnswerValue } from "@/types/exam";
-import { TriangleAlert } from "lucide-react";
+import { LogOut, Maximize2, Minimize2, TriangleAlert } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -137,6 +137,18 @@ export default function CandidateExamPage() {
     setCurrentQuestionIndex((prev) => Math.min(prev + 1, questions.length - 1));
   };
 
+  const handleQuitExam = async () => {
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore fullscreen exit errors on quit.
+      }
+    }
+
+    router.replace("/candidate/dashboard");
+  };
+
   const toggleFullscreen = async () => {
     try {
       if (document.fullscreenElement) {
@@ -244,14 +256,26 @@ export default function CandidateExamPage() {
                 />
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSkipQuestion}
-                    className="inline-flex h-[52px] items-center justify-center rounded-xl border border-[#D5E1EE] bg-[#F7FAFF] px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#2D445B]"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    Skip this Question
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleQuitExam}
+                      className="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#BFCBDC] bg-white px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#4A5E74]"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                    
+                      Quit Exam
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleSkipQuestion}
+                      className="inline-flex h-[52px] items-center justify-center rounded-xl border border-[#D5E1EE] bg-[#F7FAFF] px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#2D445B]"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                      Skip this Question
+                    </button>
+                  </div>
 
                   <SaveContinueButton
                     onClick={handleSaveAndContinue}
@@ -272,9 +296,11 @@ export default function CandidateExamPage() {
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  className="inline-flex h-[40px] items-center justify-center rounded-xl border border-[#D5E1EE] bg-white px-4 text-[14px] font-semibold text-[#2D445B] shadow-sm"
+                  aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  className="inline-flex h-11 w-11 mb-6 items-center justify-center rounded-full border border-[#D5E1EE] bg-white text-[#2D445B] shadow-sm"
                 >
-                  {isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  {isFullscreen ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
                 </button>
               </div>
             </>

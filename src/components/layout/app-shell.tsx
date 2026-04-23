@@ -33,7 +33,7 @@ export function AppShell({ role, title, children }: AppShellProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#f0f9ff,_#f8fafc_45%)]">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#f0f9ff,_#f7faff_45%)]">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 md:px-6">
           <div>

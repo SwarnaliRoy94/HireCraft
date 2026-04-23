@@ -219,14 +219,14 @@ function RichTextEditor({
   };
 
   return (
-    <div className="rounded-xl border border-[#E5E7EB]">
-      <div className="flex items-center gap-4 border-b border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-[#475569]">
+    <div className="rounded-xl border border-[#D5E1EE]">
+      <div className="flex items-center gap-4 border-b border-[#D5E1EE] bg-[#F7FAFF] px-3 py-2 text-[#4C6685]">
         <div className="inline-flex items-center gap-3">
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => runCommand("undo")}
-            className="inline-flex text-[#475569]"
+            className="inline-flex text-[#4C6685]"
           >
             <Undo2 className="h-4 w-4" />
           </button>
@@ -234,7 +234,7 @@ function RichTextEditor({
             type="button"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => runCommand("redo")}
-            className="inline-flex text-[#475569]"
+            className="inline-flex text-[#4C6685]"
           >
             <Redo2 className="h-4 w-4" />
           </button>
@@ -243,7 +243,7 @@ function RichTextEditor({
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => runCommand("formatBlock", "p")}
-          className="inline-flex items-center gap-1 text-[14px] text-[#334155]"
+          className="inline-flex items-center gap-1 text-[14px] text-[#2D445B]"
         >
           <span>Normal text</span>
           <ChevronDown className="h-3 w-3" />
@@ -252,7 +252,7 @@ function RichTextEditor({
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => runCommand("insertUnorderedList")}
-          className="inline-flex items-center gap-1 text-[#475569]"
+          className="inline-flex items-center gap-1 text-[#4C6685]"
         >
           <List className="h-4 w-4" />
           <ChevronDown className="h-3 w-3" />
@@ -262,7 +262,7 @@ function RichTextEditor({
             type="button"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => runCommand("bold")}
-            className="inline-flex text-[#334155]"
+            className="inline-flex text-[#2D445B]"
           >
             <Bold className="h-4 w-4" />
           </button>
@@ -270,7 +270,7 @@ function RichTextEditor({
             type="button"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => runCommand("italic")}
-            className="inline-flex text-[#334155]"
+            className="inline-flex text-[#2D445B]"
           >
             <Italic className="h-4 w-4" />
           </button>
@@ -279,7 +279,7 @@ function RichTextEditor({
 
       <div className="relative">
         {isRichTextEmpty(value) && !isFocused ? (
-          <span className="pointer-events-none absolute left-3 top-3 text-[14px] text-[#94A3B8]">
+          <span className="pointer-events-none absolute left-3 top-3 text-[14px] text-[#8A9DB2]">
             {placeholder}
           </span>
         ) : null}
@@ -290,7 +290,7 @@ function RichTextEditor({
           onInput={syncValueFromEditor}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          className="rounded-b-xl px-3 py-3 text-[14px] text-[#334155] outline-none"
+          className="rounded-b-xl px-3 py-3 text-[14px] text-[#2D445B] outline-none"
           style={{ minHeight, whiteSpace: "pre-wrap" }}
         />
       </div>
@@ -314,15 +314,15 @@ function StepBadge({
   return (
     <div className="inline-flex items-center gap-2">
       {done ? (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#6633FF] text-white">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#4F637C] text-white">
           <Check className="h-4 w-4" />
         </span>
       ) : active ? (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#6633FF] text-[12px] font-semibold text-white">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#4F637C] text-[12px] font-semibold text-white">
           {step}
         </span>
       ) : (
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E5E7EB] text-[12px] font-semibold text-[#D1D5DB]">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D5E1EE] text-[12px] font-semibold text-[#C9D5E3]">
           {step}
         </span>
       )}
@@ -330,10 +330,10 @@ function StepBadge({
         className={
           "text-[14px] leading-[150%] tracking-[0px] " +
           (done
-            ? "font-medium text-[#334155]"
+            ? "font-medium text-[#2D445B]"
             : isPrimaryLabel
-              ? "font-medium text-[#6633FF]"
-              : "font-normal text-[#64748B]")
+              ? "font-medium text-[#4F637C]"
+              : "font-normal text-[#72879D]")
         }
         style={{ fontFamily: "var(--font-inter)" }}
       >
@@ -369,6 +369,13 @@ export function ManageOnlineTestFlow() {
     () => durationInMinutes(form.startTime, form.endTime),
     [form.startTime, form.endTime],
   );
+  const questionBuilderTypes = useMemo<Array<{ label: string; value: QuestionType }>>(() => {
+    if (!form.questionType || form.questionType === "mixed") {
+      return QUESTION_BUILDER_TYPES;
+    }
+
+    return QUESTION_BUILDER_TYPES.filter((option) => option.value === form.questionType);
+  }, [form.questionType]);
 
   const currentQuestionOrder = useMemo(() => {
     if (!editingQuestionId) return questions.length + 1;
@@ -432,7 +439,7 @@ export function ManageOnlineTestFlow() {
   };
 
   const openAddQuestionModal = () => {
-    const defaultType = QUESTION_BUILDER_TYPES[0]?.value ?? "radio";
+    const defaultType = questionBuilderTypes[0]?.value ?? "radio";
     setEditingQuestionId(null);
     setQuestionDraft(createEmptyQuestionDraft(defaultType));
     setQuestionError("");
@@ -476,6 +483,10 @@ export function ManageOnlineTestFlow() {
   };
 
   const updateQuestionType = (type: QuestionType) => {
+    if (!questionBuilderTypes.some((option) => option.value === type)) {
+      return;
+    }
+
     setQuestionDraft((prev) => ({
       ...prev,
       type,
@@ -694,10 +705,10 @@ export function ManageOnlineTestFlow() {
 
   return (
     <div className="space-y-6">
-      <section className="mx-auto h-[140px] w-full max-w-[1280px] rounded-[16px] border border-[#E5E7EB] bg-white p-6">
+      <section className="mx-auto h-[140px] w-full max-w-[1280px] rounded-[16px] border border-[#D5E1EE] bg-white p-6">
         <div className="flex h-full flex-col justify-between gap-[10px]">
           <h2
-            className="text-[20px] font-semibold leading-[140%] tracking-[0px] text-[#334155]"
+            className="text-[20px] font-semibold leading-[140%] tracking-[0px] text-[#2D445B]"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             Manage Online Test
@@ -706,7 +717,7 @@ export function ManageOnlineTestFlow() {
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-5">
               <StepBadge step={1} currentStep={step} label="Basic Info" />
-              <span className="h-[1px] w-[88px] bg-[#4B5563]" />
+              <span className="h-[1px] w-[88px] bg-[#5A728F]" />
               <StepBadge step={2} currentStep={step} label={step === 3 ? "Questions Sets" : "Questions"} />
             </div>
 
@@ -725,9 +736,9 @@ export function ManageOnlineTestFlow() {
 
       {step === 1 ? (
         <>
-          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#E5E7EB] bg-white p-6 md:p-8">
+          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#D5E1EE] bg-white p-6 md:p-8">
             <h3
-              className="text-[32px] font-semibold leading-[130%] tracking-[0px] text-[#334155]"
+              className="text-[32px] font-semibold leading-[130%] tracking-[0px] text-[#2D445B]"
               style={{ fontFamily: "var(--font-inter)" }}
             >
               Basic Information
@@ -735,21 +746,21 @@ export function ManageOnlineTestFlow() {
 
             <div className="mt-5 space-y-5" style={{ fontFamily: "var(--font-inter)" }}>
               <label className="block">
-                <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                   Online Test Title <span className="text-[#EF4444]">*</span>
                 </span>
                 <input
                   value={form.title}
                   onChange={(event) => setField("title", event.target.value)}
                   placeholder="Enter online test title"
-                  className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 text-[14px] text-[#334155] outline-none placeholder:text-[#94A3B8]"
+                  className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 text-[14px] text-[#2D445B] outline-none placeholder:text-[#8A9DB2]"
                 />
                 {errors.title ? <p className="mt-1 text-xs text-rose-600">{errors.title}</p> : null}
               </label>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     Total Candidates <span className="text-[#EF4444]">*</span>
                   </span>
                   <input
@@ -759,13 +770,13 @@ export function ManageOnlineTestFlow() {
                     value={form.totalCandidates}
                     onChange={(event) => setCountField("totalCandidates", event.target.value)}
                     placeholder="Enter total candidates"
-                    className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 text-[14px] text-[#334155] outline-none placeholder:text-[#94A3B8]"
+                    className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 text-[14px] text-[#2D445B] outline-none placeholder:text-[#8A9DB2]"
                   />
                   {errors.totalCandidates ? <p className="mt-1 text-xs text-rose-600">{errors.totalCandidates}</p> : null}
                 </label>
 
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     Total Slots <span className="text-[#EF4444]">*</span>
                   </span>
                   <input
@@ -775,7 +786,7 @@ export function ManageOnlineTestFlow() {
                     value={form.totalSlots}
                     onChange={(event) => setCountField("totalSlots", event.target.value)}
                     placeholder="Enter total slots"
-                    className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 text-[14px] text-[#334155] outline-none placeholder:text-[#94A3B8]"
+                    className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 text-[14px] text-[#2D445B] outline-none placeholder:text-[#8A9DB2]"
                   />
                   {errors.totalSlots ? <p className="mt-1 text-xs text-rose-600">{errors.totalSlots}</p> : null}
                 </label>
@@ -783,7 +794,7 @@ export function ManageOnlineTestFlow() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     Total Question Set <span className="text-[#EF4444]">*</span>
                   </span>
                   <input
@@ -793,20 +804,20 @@ export function ManageOnlineTestFlow() {
                     value={form.questionSets}
                     onChange={(event) => setCountField("questionSets", event.target.value)}
                     placeholder="Enter total question set"
-                    className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 text-[14px] text-[#334155] outline-none placeholder:text-[#94A3B8]"
+                    className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 text-[14px] text-[#2D445B] outline-none placeholder:text-[#8A9DB2]"
                   />
                   {errors.questionSets ? <p className="mt-1 text-xs text-rose-600">{errors.questionSets}</p> : null}
                 </label>
 
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     Question Type <span className="text-[#EF4444]">*</span>
                   </span>
                   <div className="relative">
                     <select
                       value={form.questionType}
                       onChange={(event) => setField("questionType", event.target.value)}
-                      className="h-12 w-full appearance-none rounded-xl border border-[#E5E7EB] px-3 pr-8 text-[14px] text-[#334155] outline-none"
+                      className="h-12 w-full appearance-none rounded-xl border border-[#D5E1EE] px-3 pr-8 text-[14px] text-[#2D445B] outline-none"
                     >
                       <option value="" disabled>
                         Select question type
@@ -817,7 +828,7 @@ export function ManageOnlineTestFlow() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9DB2]" />
                   </div>
                   {errors.questionType ? <p className="mt-1 text-xs text-rose-600">{errors.questionType}</p> : null}
                 </label>
@@ -825,7 +836,7 @@ export function ManageOnlineTestFlow() {
 
               <div className="grid gap-4 md:grid-cols-[1fr_1fr_220px]">
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     Start Time <span className="text-[#EF4444]">*</span>
                   </span>
                   <div className="relative">
@@ -833,15 +844,15 @@ export function ManageOnlineTestFlow() {
                       type="time"
                       value={form.startTime}
                       onChange={(event) => setField("startTime", event.target.value)}
-                      className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 pr-9 text-[14px] text-[#334155] outline-none"
+                      className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 pr-9 text-[14px] text-[#2D445B] outline-none"
                     />
-                    <Clock3 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                    <Clock3 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9DB2]" />
                   </div>
                   {errors.startTime ? <p className="mt-1 text-xs text-rose-600">{errors.startTime}</p> : null}
                 </label>
 
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">
                     End Time <span className="text-[#EF4444]">*</span>
                   </span>
                   <div className="relative">
@@ -849,27 +860,27 @@ export function ManageOnlineTestFlow() {
                       type="time"
                       value={form.endTime}
                       onChange={(event) => setField("endTime", event.target.value)}
-                      className="h-12 w-full rounded-xl border border-[#E5E7EB] px-3 pr-9 text-[14px] text-[#334155] outline-none"
+                      className="h-12 w-full rounded-xl border border-[#D5E1EE] px-3 pr-9 text-[14px] text-[#2D445B] outline-none"
                     />
-                    <Clock3 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                    <Clock3 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9DB2]" />
                   </div>
                   {errors.endTime ? <p className="mt-1 text-xs text-rose-600">{errors.endTime}</p> : null}
                 </label>
 
                 <label className="block">
-                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#334155]">Duration</span>
+                  <span className="mb-2 block text-[14px] font-medium leading-[150%] text-[#2D445B]">Duration</span>
                   <input
                     value={duration ? duration + " min" : ""}
                     readOnly
                     placeholder="Duration Time"
-                    className="h-12 w-full rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] px-3 text-[14px] text-[#64748B] outline-none placeholder:text-[#CBD5E1]"
+                    className="h-12 w-full rounded-xl border border-[#D5E1EE] bg-[#F7FAFF] px-3 text-[14px] text-[#72879D] outline-none placeholder:text-[#C2D2E5]"
                   />
                 </label>
               </div>
             </div>
           </section>
 
-          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#E5E7EB] bg-white p-6">
+          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#D5E1EE] bg-white p-6">
             <div className="flex items-center justify-between">
               <BackToDashboardButton href="/employer/dashboard" label="Cancel" className="h-[48px] min-w-[160px] px-6" />
               <SaveContinueButton onClick={handleSaveFromStepOne} className="h-[48px] min-w-[180px] px-6" />
@@ -880,10 +891,10 @@ export function ManageOnlineTestFlow() {
 
       {step === 2 ? (
         <>
-          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#E5E7EB] bg-white p-6 md:p-8">
+          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#D5E1EE] bg-white p-6 md:p-8">
             <div className="flex items-center justify-between">
               <h3
-                className="text-[32px] font-semibold leading-[130%] tracking-[0px] text-[#334155]"
+                className="text-[32px] font-semibold leading-[130%] tracking-[0px] text-[#2D445B]"
                 style={{ fontFamily: "var(--font-inter)" }}
               >
                 Basic Information
@@ -891,7 +902,7 @@ export function ManageOnlineTestFlow() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1 text-[16px] font-medium leading-[150%] tracking-[0px] text-[#6633FF]"
+                className="inline-flex items-center gap-1 text-[16px] font-medium leading-[150%] tracking-[0px] text-[#4F637C]"
                 style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
               >
                 <Pencil className="h-4 w-4" />
@@ -901,39 +912,39 @@ export function ManageOnlineTestFlow() {
 
             <div className="mt-6 space-y-5" style={{ fontFamily: "var(--font-inter)" }}>
               <div>
-                <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Online Test Title</p>
-                <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">{form.title || "-"}</p>
+                <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Online Test Title</p>
+                <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">{form.title || "-"}</p>
               </div>
 
               <div className="grid gap-5 md:grid-cols-4">
                 <div>
-                  <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Total Candidates</p>
-                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">{formatNumber(form.totalCandidates)}</p>
+                  <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Total Candidates</p>
+                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">{formatNumber(form.totalCandidates)}</p>
                 </div>
                 <div>
-                  <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Total Slots</p>
-                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">{formatNumber(form.totalSlots)}</p>
+                  <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Total Slots</p>
+                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">{formatNumber(form.totalSlots)}</p>
                 </div>
                 <div>
-                  <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Total Question Set</p>
-                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">{formatNumber(form.questionSets)}</p>
+                  <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Total Question Set</p>
+                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">{formatNumber(form.questionSets)}</p>
                 </div>
                 <div>
-                  <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Duration Per Slots (Minutes)</p>
-                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">{duration || "-"}</p>
+                  <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Duration Per Slots (Minutes)</p>
+                  <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">{duration || "-"}</p>
                 </div>
               </div>
 
               <div>
-                <p className="text-[14px] font-normal leading-[150%] text-[#64748B]">Question Type</p>
-                <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#334155]">
+                <p className="text-[14px] font-normal leading-[150%] text-[#72879D]">Question Type</p>
+                <p className="mt-1 text-[20px] font-semibold leading-[140%] text-[#2D445B]">
                   {QUESTION_TYPE_OPTIONS.find((option) => option.value === form.questionType)?.label || "-"}
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#E5E7EB] bg-white p-6">
+          <section className="mx-auto w-full max-w-[980px] rounded-2xl border border-[#D5E1EE] bg-white p-6">
             <div className="flex items-center justify-between">
               <BackToDashboardButton href="/employer/dashboard" label="Cancel" className="h-[48px] min-w-[160px] px-6" />
               <SaveContinueButton onClick={() => setStep(3)} className="h-[48px] min-w-[180px] px-6" />
@@ -947,49 +958,49 @@ export function ManageOnlineTestFlow() {
           {questions.length > 0 ? (
             <div className="mb-6 space-y-4">
               {questions.map((question, index) => (
-                <div key={question.id} className="rounded-xl border border-[#E5E7EB] bg-white p-4">
+                <div key={question.id} className="rounded-xl border border-[#D5E1EE] bg-white p-4">
                   <div className="flex items-center justify-between">
                     <p
-                      className="text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#334155]"
+                      className="text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#2D445B]"
                       style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                     >
                       Question {index + 1}
                     </p>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-[#F8FAFC] px-2 py-1 text-[12px] text-[#64748B]" style={{ fontFamily: "var(--font-inter)" }}>
+                      <span className="rounded-md bg-[#F7FAFF] px-2 py-1 text-[12px] text-[#72879D]" style={{ fontFamily: "var(--font-inter)" }}>
                         {question.type === "radio"
                           ? "MCQ"
                           : QUESTION_BUILDER_TYPES.find((item) => item.value === question.type)?.label || question.type}
                       </span>
-                      <span className="rounded-md bg-[#F8FAFC] px-2 py-1 text-[12px] text-[#64748B]" style={{ fontFamily: "var(--font-inter)" }}>
+                      <span className="rounded-md bg-[#F7FAFF] px-2 py-1 text-[12px] text-[#72879D]" style={{ fontFamily: "var(--font-inter)" }}>
                         {question.score} pt
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-3 border-t border-[#E5E7EB]" />
+                  <div className="mt-3 border-t border-[#D5E1EE]" />
 
                   <p
-                    className="mt-5 text-[20px] font-medium leading-[100%] tracking-[0px] text-[#334155]"
+                    className="mt-5 text-[20px] font-medium leading-[100%] tracking-[0px] text-[#2D445B]"
                     style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                   >
                     {question.title}
                   </p>
 
-                  <div className="mt-5 border-b border-[#E5E7EB] py-5">
+                  <div className="mt-5 border-b border-[#D5E1EE] py-5">
                     {question.type === "text" ? (
                       <div className="space-y-8">
                         {(question.options.length > 0
                           ? question.options
                           : question.textAnswer
-                            ? [{ id: question.id + "-legacy", label: question.textAnswer }]
+                            ? [{ id: question.id + "-legacy", label: question.textAnswer, isCorrect: false }]
                             : []
                         ).map((option, optionIndex) => (
                           <div
                             key={option.id}
                             className={
-                              "flex items-center justify-between rounded-lg px-3 py-2 text-[16px] font-normal leading-[100%] tracking-[0px] text-[#334155] " +
-                              (option.isCorrect ? "bg-[#F3F4F6]" : "bg-[#F8FAFC]")
+                              "flex items-center justify-between rounded-lg px-3 py-2 text-[16px] font-normal leading-[100%] tracking-[0px] text-[#2D445B] " +
+                              (option.isCorrect ? "bg-[#F6FAFF]" : "bg-[#F7FAFF]")
                             }
                             style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                           >
@@ -1008,8 +1019,8 @@ export function ManageOnlineTestFlow() {
                           <div
                             key={option.id}
                             className={
-                              "flex items-center justify-between rounded-lg px-3 py-2 text-[16px] font-normal leading-[100%] tracking-[0px] text-[#334155] " +
-                              (option.isCorrect ? "bg-[#F3F4F6]" : "bg-transparent")
+                              "flex items-center justify-between rounded-lg px-3 py-2 text-[16px] font-normal leading-[100%] tracking-[0px] text-[#2D445B] " +
+                              (option.isCorrect ? "bg-[#F6FAFF]" : "bg-transparent")
                             }
                             style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                           >
@@ -1029,7 +1040,7 @@ export function ManageOnlineTestFlow() {
                     <button
                       type="button"
                       onClick={() => openEditQuestionModal(question.id)}
-                      className="text-[16px] font-medium leading-[150%] tracking-[0px] text-[#6633FF]"
+                      className="text-[16px] font-medium leading-[150%] tracking-[0px] text-[#4F637C]"
                       style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                     >
                       Edit
@@ -1052,7 +1063,7 @@ export function ManageOnlineTestFlow() {
             type="button"
             onClick={openAddQuestionModal}
             disabled={createExamMutation.isPending}
-            className="inline-flex h-[48px] w-full items-center justify-center rounded-xl bg-[linear-gradient(90deg,#6633FF_0%,#5B36F2_100%)] text-[16px] font-semibold leading-[150%] tracking-[0px] text-white"
+            className="inline-flex h-[48px] w-full items-center justify-center rounded-xl bg-[linear-gradient(90deg,#4F637C_0%,#3F526A_100%)] text-[16px] font-semibold leading-[150%] tracking-[0px] text-white"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             Add Question
@@ -1074,14 +1085,14 @@ export function ManageOnlineTestFlow() {
 
       {isQuestionModalOpen ? (
         <div className="visible-scrollbar fixed inset-0 z-50 flex items-start justify-center overflow-y-scroll bg-black/45 p-4 py-6 md:py-8">
-          <div className="flex w-full max-w-[791px] max-h-[calc(100vh-64px)] flex-col rounded-2xl border border-[#E5E7EB] bg-white p-4 md:p-5">
+          <div className="flex w-full max-w-[791px] max-h-[calc(100vh-64px)] flex-col rounded-2xl border border-[#D5E1EE] bg-white p-4 md:p-5">
             <div className="flex items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#CBD5E1] text-[12px] text-[#64748B]">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#C2D2E5] text-[12px] text-[#72879D]">
                   {currentQuestionOrder}
                 </span>
                 <p
-                  className="text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#334155]"
+                  className="text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#2D445B]"
                   style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                 >
                   Question {currentQuestionOrder}
@@ -1090,7 +1101,7 @@ export function ManageOnlineTestFlow() {
 
               <div className="flex items-center gap-3">
                 <div className="inline-flex items-center gap-2">
-                  <span className="text-[14px] font-medium text-[#334155]" style={{ fontFamily: "var(--font-inter)" }}>
+                  <span className="text-[14px] font-medium text-[#2D445B]" style={{ fontFamily: "var(--font-inter)" }}>
                     Score:
                   </span>
                   <input
@@ -1100,7 +1111,7 @@ export function ManageOnlineTestFlow() {
                     onChange={(event) =>
                       setQuestionDraft((prev) => ({ ...prev, score: event.target.value }))
                     }
-                    className="h-8 w-14 rounded-lg border border-[#E5E7EB] px-2 text-[14px] text-[#334155] outline-none"
+                    className="h-8 w-14 rounded-lg border border-[#D5E1EE] px-2 text-[14px] text-[#2D445B] outline-none"
                   />
                 </div>
 
@@ -1108,22 +1119,22 @@ export function ManageOnlineTestFlow() {
                   <select
                     value={questionDraft.type}
                     onChange={(event) => updateQuestionType(event.target.value as QuestionType)}
-                    className="h-8 min-w-[120px] appearance-none rounded-lg border border-[#E5E7EB] px-3 pr-8 text-[14px] text-[#334155] outline-none"
+                    className="h-8 min-w-[120px] appearance-none rounded-lg border border-[#D5E1EE] px-3 pr-8 text-[14px] text-[#2D445B] outline-none"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
-                    {QUESTION_BUILDER_TYPES.map((option) => (
+                    {questionBuilderTypes.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                  <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9DB2]" />
                 </div>
 
                 <button
                   type="button"
                   onClick={removeQuestionFromModal}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#94A3B8]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D5E1EE] text-[#8A9DB2]"
                   disabled={!editingQuestionId}
                   title={editingQuestionId ? "Delete question" : "Close"}
                 >
@@ -1142,14 +1153,14 @@ export function ManageOnlineTestFlow() {
 
               <>
                 {questionDraft.options.map((option, index) => (
-                  <div key={option.id} className="rounded-xl border border-[#E5E7EB] p-3">
+                  <div key={option.id} className="rounded-xl border border-[#D5E1EE] p-3">
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#CBD5E1] text-[12px] text-[#64748B]">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#C2D2E5] text-[12px] text-[#72879D]">
                           {optionLetter(index)}
                         </span>
                         <label
-                          className="inline-flex items-center gap-2 text-[14px] font-normal leading-[140%] tracking-[0px] text-[#334155]"
+                          className="inline-flex items-center gap-2 text-[14px] font-normal leading-[140%] tracking-[0px] text-[#2D445B]"
                           style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                         >
                           <input
@@ -1164,7 +1175,7 @@ export function ManageOnlineTestFlow() {
                       <button
                         type="button"
                         onClick={() => removeOption(option.id)}
-                        className="text-[#94A3B8]"
+                        className="text-[#8A9DB2]"
                         disabled={
                           questionDraft.options.length <=
                           (questionDraft.type === "text" ? MIN_TEXT_OPTIONS : MIN_CHOICE_OPTIONS)
@@ -1186,10 +1197,10 @@ export function ManageOnlineTestFlow() {
                 <button
                   type="button"
                   onClick={addAnotherOption}
-                  className="inline-flex items-center gap-2 text-center text-[14px] font-medium leading-[150%] tracking-[0px] text-[#334155]"
+                  className="inline-flex items-center gap-2 text-center text-[14px] font-medium leading-[150%] tracking-[0px] text-[#2D445B]"
                   style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                 >
-                  <Plus className="h-4 w-4 text-[#6633FF]" />
+                  <Plus className="h-4 w-4 text-[#4F637C]" />
                   Another options
                 </button>
               </>
@@ -1201,11 +1212,11 @@ export function ManageOnlineTestFlow() {
               </p>
             ) : null}
 
-            <div className="mt-4 flex items-center justify-end gap-3 border-t border-[#E5E7EB] pt-4">
+            <div className="mt-4 flex items-center justify-end gap-3 border-t border-[#D5E1EE] pt-4">
               <button
                 type="button"
                 onClick={() => persistQuestion(true)}
-                className="inline-flex h-[40px] min-w-[140px] items-center justify-center rounded-xl border border-[#8B5CF6] px-4 align-middle text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#6633FF]"
+                className="inline-flex h-[40px] min-w-[140px] items-center justify-center rounded-xl border border-[#8FA1B5] px-4 align-middle text-[16px] font-semibold leading-[150%] tracking-[0px] text-[#4F637C]"
                 style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
               >
                 Save
@@ -1213,7 +1224,7 @@ export function ManageOnlineTestFlow() {
               <button
                 type="button"
                 onClick={() => persistQuestion(false)}
-                className="inline-flex h-[40px] min-w-[180px] items-center justify-center rounded-xl bg-[#6633FF] px-4 align-middle text-[16px] font-semibold leading-[150%] tracking-[0px] text-white"
+                className="inline-flex h-[40px] min-w-[180px] items-center justify-center rounded-xl bg-[#4F637C] px-4 align-middle text-[16px] font-semibold leading-[150%] tracking-[0px] text-white"
                 style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
               >
                 Save & Add More

@@ -1,6 +1,6 @@
-# iBOS Online Assessment Platform
+# Hire Craft Online Assessment Platform
 
-Frontend implementation of the iBOS assessment task using Next.js App Router with two role-based panels:
+Frontend implementation of the Hire Craft assessment task using Next.js App Router with two role-based panels:
 - Employer panel
 - Candidate panel
 
@@ -9,8 +9,8 @@ Frontend implementation of the iBOS assessment task using Next.js App Router wit
 
 ## Important Points
 - Employer panel login accepts only these two mock employer emails:
-  - `employer@ibos.io`
-  - `hr@ibos.io`
+  - `employer@hirecraft.io`
+  - `hr@hirecraft.io`
 - Candidate panel is fully implemented for current scope:
   - Candidate login and role-based route guard
   - Candidate dashboard with assigned exams, search, and pagination
@@ -68,8 +68,8 @@ Frontend implementation of the iBOS assessment task using Next.js App Router wit
   - Minimum 4 characters
 - Shared login route (`/login`) determines role in mock DB.
 - Employer role is assigned only for:
-  - `employer@ibos.io`
-  - `hr@ibos.io`
+  - `employer@hirecraft.io`
+  - `hr@hirecraft.io`
 - Non-employer emails are assigned candidate role.
 - Protected routes strictly redirect to `/login` on role mismatch.
 

@@ -14,7 +14,7 @@ import { useExamDetailsQuery, useSubmitExamMutation } from "@/lib/api/hooks";
 import { secondsToClock, toDisplayNameFromEmail } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
 import { ExamAnswerValue } from "@/types/exam";
-import { TriangleAlert } from "lucide-react";
+import { Maximize2, Minimize2, TriangleAlert } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -137,6 +137,18 @@ export default function CandidateExamPage() {
     setCurrentQuestionIndex((prev) => Math.min(prev + 1, questions.length - 1));
   };
 
+  const handleQuitExam = async () => {
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore fullscreen exit errors on quit.
+      }
+    }
+
+    router.replace("/candidate/dashboard");
+  };
+
   const toggleFullscreen = async () => {
     try {
       if (document.fullscreenElement) {
@@ -168,9 +180,9 @@ export default function CandidateExamPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F4F6]">
+    <div className="flex min-h-screen flex-col bg-[#F6FAFF]">
       <CandidateTopbar
-        title="Akij Resource"
+        title="Hire Craft"
         titleClassName="align-middle text-[24px] font-semibold leading-[130%] tracking-[0px]"
         rightSlot={
           <CandidateUserMenu
@@ -197,21 +209,21 @@ export default function CandidateExamPage() {
                 " exam. Thank you for participating."
               }
               action={<BackToDashboardButton />}
-              cardClassName="border-[#E2E8F0] py-14"
+              cardClassName="border-[#DCE7F3] py-14"
               contentClassName="max-w-[980px]"
             />
           ) : (
             <>
-              <div className="mb-5 rounded-2xl border border-[#E5E7EB] bg-white p-5">
+              <div className="mb-5 rounded-2xl border border-[#D5E1EE] bg-white p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p
-                    className="text-[20px] font-medium leading-[100%] tracking-[0px] text-[#334155]"
+                    className="text-[20px] font-medium leading-[100%] tracking-[0px] text-[#2D445B]"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     Question ({currentQuestionIndex + 1 + "/" + questions.length})
                   </p>
                   <div
-                    className="inline-flex min-h-[56px] min-w-[240px] items-center justify-center rounded-xl bg-[#F1F5F9] px-5 text-center text-[20px] font-semibold leading-[100%] tracking-[0px] text-[#334155]"
+                    className="inline-flex min-h-[56px] min-w-[240px] items-center justify-center rounded-xl bg-[#EDF4FB] px-5 text-center text-[20px] font-semibold leading-[100%] tracking-[0px] text-[#2D445B]"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     {secondsToClock(timer.secondsLeft) + " left"}
@@ -230,7 +242,7 @@ export default function CandidateExamPage() {
                 </div>
               ) : null}
 
-              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+              <div className="rounded-2xl border border-[#D5E1EE] bg-white p-6">
                 <ExamQuestionView
                   question={currentQuestion}
                   questionNumber={currentQuestionIndex + 1}
@@ -244,14 +256,25 @@ export default function CandidateExamPage() {
                 />
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSkipQuestion}
-                    className="inline-flex h-[52px] items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#334155]"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    Skip this Question
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleQuitExam}
+                      className="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#BFCBDC] bg-white px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#4A5E74]"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                      Quit Exam
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleSkipQuestion}
+                      className="inline-flex h-[52px] items-center justify-center rounded-xl border border-[#D5E1EE] bg-[#F7FAFF] px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#2D445B]"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                      Skip this Question
+                    </button>
+                  </div>
 
                   <SaveContinueButton
                     onClick={handleSaveAndContinue}
@@ -272,9 +295,11 @@ export default function CandidateExamPage() {
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  className="inline-flex h-[40px] items-center justify-center rounded-xl border border-[#E5E7EB] bg-white px-4 text-[14px] font-semibold text-[#334155] shadow-sm"
+                  aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  className="inline-flex h-11 w-11 mb-6 items-center justify-center rounded-full border border-[#D5E1EE] bg-white text-[#2D445B] shadow-sm"
                 >
-                  {isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                  {isFullscreen ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
                 </button>
               </div>
             </>
@@ -290,7 +315,7 @@ export default function CandidateExamPage() {
             title="Timeout!"
             message={"Dear " + displayName + ", Your exam time has been finished. Thank you for participating."}
             action={<BackToDashboardButton />}
-            cardClassName="w-full max-w-[791px] border-[#E5E7EB]"
+            cardClassName="w-full max-w-[791px] border-[#D5E1EE]"
           />
         </div>
       ) : null}

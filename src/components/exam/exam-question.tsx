@@ -14,15 +14,15 @@ export function ExamQuestionView({ question, questionNumber, answer, onAnswer }:
   return (
     <div className="space-y-4">
       <h3
-        className="text-[20px] font-medium leading-[100%] tracking-[0px] text-[#334155]"
+        className="text-[20px] font-medium leading-[100%] tracking-[0px] text-[#2D445B]"
         style={{ fontFamily: "var(--font-inter)" }}
       >
         {"Q" + questionNumber + ". " + question.title}
       </h3>
 
       {question.type === "text" ? (
-        <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
-          <div className="flex h-12 items-center gap-4 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 text-[#475569]">
+        <div className="overflow-hidden rounded-xl border border-[#DCE7F3] bg-white">
+          <div className="flex h-12 items-center gap-4 border-b border-[#DCE7F3] bg-[#F7FAFF] px-4 text-[#4C6685]">
             <div className="inline-flex items-center gap-3">
               <Undo2 className="h-4 w-4" />
               <Redo2 className="h-4 w-4" />
@@ -41,7 +41,7 @@ export function ExamQuestionView({ question, questionNumber, answer, onAnswer }:
           <textarea
             value={typeof answer === "string" ? answer : ""}
             onChange={(event) => onAnswer(event.target.value)}
-            className="h-52 w-full resize-none border-0 bg-white px-4 py-3 text-[16px] leading-[150%] text-[#334155] outline-none"
+            className="h-52 w-full resize-none border-0 bg-white px-4 py-3 text-[16px] leading-[150%] text-[#2D445B] outline-none"
             placeholder="Type your answer here..."
             style={{ fontFamily: "var(--font-inter)" }}
           />
@@ -57,13 +57,13 @@ export function ExamQuestionView({ question, questionNumber, answer, onAnswer }:
             return (
               <label
                 key={option.id}
-                className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-4"
+                className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#DCE7F3] bg-white px-4 py-4"
               >
                 <input
                   type={question.type === "checkbox" ? "checkbox" : "radio"}
                   name={question.id}
                   checked={selected}
-                  className="h-5 w-5 accent-[#6633FF]"
+                  className="h-5 w-5 accent-[#4F637C]"
                   onChange={(event) => {
                     if (question.type === "checkbox") {
                       const previous = Array.isArray(answer) ? answer : [];
@@ -81,7 +81,7 @@ export function ExamQuestionView({ question, questionNumber, answer, onAnswer }:
                   }}
                 />
                 <span
-                  className="text-[16px] font-normal leading-[100%] tracking-[0px] text-[#334155]"
+                  className="text-[16px] font-normal leading-[100%] tracking-[0px] text-[#2D445B]"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
                   {option.label}

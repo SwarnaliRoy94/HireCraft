@@ -1,15 +1,15 @@
 import { CandidateSubmission, Exam, ExamAnswerValue, QuestionType, Role, UserSession } from "@/types/exam";
 
 const candidatePool = [
-  { id: "c-1", name: "Alina Rahman", email: "candidate@ibos.io" },
-  { id: "c-2", name: "Shamim Akter", email: "shamim@ibos.io" },
-  { id: "c-3", name: "Tanvir Hasan", email: "tanvir@ibos.io" },
-  { id: "c-4", name: "Nadia Karim", email: "nadia@ibos.io" },
+  { id: "c-1", name: "Alina Rahman", email: "candidate@hirecraft.io" },
+  { id: "c-2", name: "Shamim Akter", email: "shamim@hirecraft.io" },
+  { id: "c-3", name: "Tanvir Hasan", email: "tanvir@hirecraft.io" },
+  { id: "c-4", name: "Nadia Karim", email: "nadia@hirecraft.io" },
 ];
 
 const employerPool = [
-  { id: "e-1", name: "employer", email: "employer@ibos.io" },
-  { id: "e-2", name: "hr", email: "hr@ibos.io" },
+  { id: "e-1", name: "employer", email: "employer@hirecraft.io" },
+  { id: "e-2", name: "hr", email: "hr@hirecraft.io" },
 ];
 
 const employerAuthUsers: Array<{ email: string; role: Role; name: string }> = employerPool.map((employer) => ({
@@ -25,9 +25,9 @@ interface SeedQuestion {
 }
 
 declare global {
-  var __ibosMockExams: Exam[] | undefined;
-  var __ibosMockSubmissionsByExam: Map<string, CandidateSubmission[]> | undefined;
-  var __ibosMockEmployerVisibleExamIds: Set<string> | undefined;
+  var __hireCraftMockExams: Exam[] | undefined;
+  var __hireCraftMockSubmissionsByExam: Map<string, CandidateSubmission[]> | undefined;
+  var __hireCraftMockEmployerVisibleExamIds: Set<string> | undefined;
 }
 
 function createQuestions(examPrefix: string, seeds: SeedQuestion[]): Exam["questions"] {
@@ -490,14 +490,14 @@ const seededExams: Exam[] = [
   },
 ];
 
-const exams = globalThis.__ibosMockExams ?? seededExams;
-const submissionsByExam = globalThis.__ibosMockSubmissionsByExam ?? new Map<string, CandidateSubmission[]>();
+const exams = globalThis.__hireCraftMockExams ?? seededExams;
+const submissionsByExam = globalThis.__hireCraftMockSubmissionsByExam ?? new Map<string, CandidateSubmission[]>();
 const employerVisibleExamIds =
-  globalThis.__ibosMockEmployerVisibleExamIds ?? new Set<string>();
+  globalThis.__hireCraftMockEmployerVisibleExamIds ?? new Set<string>();
 
-globalThis.__ibosMockExams = exams;
-globalThis.__ibosMockSubmissionsByExam = submissionsByExam;
-globalThis.__ibosMockEmployerVisibleExamIds = employerVisibleExamIds;
+globalThis.__hireCraftMockExams = exams;
+globalThis.__hireCraftMockSubmissionsByExam = submissionsByExam;
+globalThis.__hireCraftMockEmployerVisibleExamIds = employerVisibleExamIds;
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function toDisplayName(email: string, role: Role) {

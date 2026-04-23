@@ -285,7 +285,7 @@ export function CreateExamForm() {
                         Question {index + 1}
                       </p>
                       <p
-                        className="mt-1 text-[20px] font-medium leading-[100%] tracking-[0px] text-[#334155]"
+                        className="mt-1 text-[20px] font-medium leading-[100%] tracking-[0px] text-[#2D445B]"
                         style={{ fontFamily: "var(--font-inter)", fontStyle: "normal" }}
                       >
                         {question.title}

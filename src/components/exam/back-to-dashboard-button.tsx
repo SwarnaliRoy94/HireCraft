@@ -21,7 +21,7 @@ export function BackToDashboardButton({
       href={href}
       onClick={onClick}
       className={
-        "inline-flex h-[48px] items-center justify-center rounded-xl border border-[#E5E7EB] bg-white px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#334155] " +
+        "inline-flex h-[48px] items-center justify-center rounded-xl border border-[#D5E1EE] bg-white px-6 text-[16px] font-semibold leading-[150%] tracking-[0px] align-middle text-[#2D445B] " +
         className
       }
       style={{ fontFamily: "var(--font-inter)" }}

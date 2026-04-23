@@ -25,7 +25,7 @@ export default function CreateTestPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F4F6]">
+    <div className="flex min-h-screen flex-col bg-[#F6FAFF]">
       <CandidateTopbar
         title="Online Test"
         titleClassName="text-[16px] font-normal leading-[140%] tracking-[0px]"

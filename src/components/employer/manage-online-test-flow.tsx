@@ -993,7 +993,7 @@ export function ManageOnlineTestFlow() {
                         {(question.options.length > 0
                           ? question.options
                           : question.textAnswer
-                            ? [{ id: question.id + "-legacy", label: question.textAnswer }]
+                            ? [{ id: question.id + "-legacy", label: question.textAnswer, isCorrect: false }]
                             : []
                         ).map((option, optionIndex) => (
                           <div
